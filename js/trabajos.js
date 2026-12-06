@@ -582,16 +582,32 @@ const PROJECTS_PER_PAGE = 9;
 
 let currentProjects = PROJECTS;
 let visibleProjects = PROJECTS_PER_PAGE;
+let projectStatuses = {};
+
+async function loadProjectStatuses() {
+  try {
+    const response = await fetch('data/project-status.json', { cache: 'no-store' });
+    if (!response.ok) return;
+    const data = await response.json();
+    projectStatuses = data.projects || {};
+    renderCards(currentProjects);
+  } catch (error) {
+    // The portfolio remains usable if the status feed is unavailable.
+  }
+}
 
 function renderCards(projects) {
   grid.innerHTML = '';
   projects.slice(0, visibleProjects).forEach(p => {
+    const status = projectStatuses[p.id];
+    const hasIssue = status && status.state !== 'online';
     const card = document.createElement('article');
-    card.className = 'proj-card';
+    card.className = `proj-card${hasIssue ? ' proj-card--issue' : ''}`;
     card.dataset.category = p.category;
     card.innerHTML = `
       <div class="proj-img-wrap">
         ${projectImageMarkup(p)}
+        ${hasIssue ? '<span class="proj-status-badge">Revisar antes de compartir</span>' : ''}
         <div class="proj-img-overlay">
           <span class="overlay-cta">Ver detalles →</span>
         </div>
@@ -614,6 +630,7 @@ function renderCards(projects) {
 }
 
 renderCards(PROJECTS);
+loadProjectStatuses();
 
 /* ── FILTER ─────────────────────────────────────────────── */
 document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -642,6 +659,8 @@ const modal    = document.getElementById('modal');
 const modalClose = document.getElementById('modal-close');
 
 function openModal(p) {
+  const status = projectStatuses[p.id];
+  const hasIssue = status && status.state !== 'online';
   setModalImage(p);
   document.getElementById('modal-cat').textContent    = CATEGORY_LABELS[p.category];
   document.getElementById('modal-title').textContent  = p.title;
@@ -650,7 +669,12 @@ function openModal(p) {
   document.getElementById('modal-desc').textContent   = p.description;
   document.getElementById('modal-tech').innerHTML     =
     p.technologies.map(t => `<span class="modal-tech-chip">${t}</span>`).join('');
-  document.getElementById('modal-url').href = p.url;
+  const visitLink = document.getElementById('modal-url');
+  visitLink.href = p.url;
+  visitLink.hidden = Boolean(hasIssue);
+  const statusNote = document.getElementById('modal-status');
+  statusNote.hidden = !hasIssue;
+  statusNote.textContent = hasIssue ? 'Este sitio presenta un problema de acceso. Revisalo antes de compartirlo con un cliente.' : '';
 
   modal.classList.add('open');
   modal.removeAttribute('aria-hidden');
