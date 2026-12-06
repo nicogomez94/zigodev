@@ -586,13 +586,22 @@ let projectStatuses = {};
 
 async function loadProjectStatuses() {
   try {
-    const response = await fetch('data/project-status.json', { cache: 'no-store' });
-    if (!response.ok) return;
+    const response = await fetch('https://zigodev-status.onrender.com/api/project-status', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Status service unavailable');
     const data = await response.json();
     projectStatuses = data.projects || {};
     renderCards(currentProjects);
   } catch (error) {
-    // The portfolio remains usable if the status feed is unavailable.
+    // Use the latest scheduled result if the live checker is unavailable.
+    try {
+      const response = await fetch('data/project-status.json', { cache: 'no-store' });
+      if (!response.ok) return;
+      const data = await response.json();
+      projectStatuses = data.projects || {};
+      renderCards(currentProjects);
+    } catch (fallbackError) {
+      // The portfolio remains usable without either status source.
+    }
   }
 }
 

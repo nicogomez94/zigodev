@@ -39,6 +39,13 @@ def check(project):
 
 
 def main():
+    result = check_all()
+    OUTPUT.parent.mkdir(exist_ok=True)
+    OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Revisados {len(result['projects'])} proyectos; {sum(s['state'] == 'issue' for s in result['projects'].values())} requieren revisión")
+
+
+def check_all():
     projects = PROJECT_RE.findall(SOURCE.read_text(encoding="utf-8"))
     if not projects:
         raise SystemExit("No se encontraron proyectos en js/trabajos.js")
@@ -48,9 +55,7 @@ def main():
         "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "projects": statuses,
     }
-    OUTPUT.parent.mkdir(exist_ok=True)
-    OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Revisados {len(statuses)} proyectos; {sum(s['state'] == 'issue' for s in statuses.values())} requieren revisión")
+    return result
 
 
 if __name__ == "__main__":
