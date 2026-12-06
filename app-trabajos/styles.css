@@ -329,6 +329,14 @@ main {
   border-radius: 5px;
 }
 
+.availability-note {
+  margin: 0 0 0.8rem;
+  min-height: 1.2rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
 .project-option {
   position: relative;
   min-width: 0;
@@ -353,6 +361,32 @@ main {
 .project-option.is-selected {
   background: rgba(156, 255, 59, 0.07);
   border-color: rgba(156, 255, 59, 0.55);
+}
+
+.project-option.is-unavailable,
+.project-option.is-unavailable:hover {
+  background: #292c29;
+  cursor: not-allowed;
+}
+.project-option.is-unavailable .project-name {
+  color: #a1a49e;
+}
+.project-option.is-unavailable .custom-check {
+  opacity: 0.35;
+}
+.project-option.is-unavailable .project-info {
+  padding-right: 3.5rem;
+}
+.project-warning {
+  position: absolute;
+  right: 0.55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #e2b5a3;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .project-option input {

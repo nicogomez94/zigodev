@@ -56,11 +56,49 @@ const elements = {
   whatsapp: document.querySelector("#open-whatsapp"),
   emptyResults: document.querySelector("#empty-results"),
   toast: document.querySelector("#toast"),
+  availability: document.querySelector("#availability-note"),
 };
 
 let activeCategory = "Todos";
 let selectedIds = loadSelection();
+let projectStatuses = {};
+let statusReady = false;
 let toastTimer;
+
+function applyStatuses(data) {
+  projectStatuses = data.projects || {};
+  const unavailableIds = new Set(PROJECTS.filter((project) => projectStatuses[project.id]?.state === "issue").map((project) => project.id));
+  let selectionChanged = false;
+  unavailableIds.forEach((id) => {
+    if (selectedIds.delete(id)) selectionChanged = true;
+  });
+  if (selectionChanged) saveSelection();
+  renderProjects();
+  updateMessage();
+}
+
+async function loadStatuses() {
+  try {
+    const saved = await fetch("../data/project-status.json", { cache: "no-store" });
+    if (saved.ok) applyStatuses(await saved.json());
+  } catch {
+    // Continue with the live check.
+  }
+
+  try {
+    const live = await fetch("https://zigodev-status.onrender.com/api/project-status", { cache: "no-store" });
+    if (!live.ok) throw new Error("No se pudo comprobar el estado");
+    applyStatuses(await live.json());
+    statusReady = true;
+    const unavailableCount = PROJECTS.filter((project) => projectStatuses[project.id]?.state === "issue").length;
+    elements.availability.textContent = unavailableCount
+      ? `${unavailableCount} sitios requieren revisión y están deshabilitados para compartir.`
+      : "Todos los sitios disponibles. Comprobación actualizada.";
+  } catch {
+    elements.availability.textContent = "No se pudo completar la comprobación actual. Volvé a cargar la página antes de compartir.";
+  }
+  updateMessage();
+}
 
 function loadSelection() {
   try {
@@ -106,9 +144,10 @@ function renderProjects() {
   elements.list.innerHTML = projects
     .map((project, index) => {
       const checked = selectedIds.has(project.id);
+      const unavailable = projectStatuses[project.id]?.state === "issue";
       return `
-        <label class="project-option${checked ? " is-selected" : ""}" style="animation-delay:${Math.min(index * 25, 250)}ms">
-          <input type="checkbox" value="${project.id}" ${checked ? "checked" : ""} />
+        <label class="project-option${checked ? " is-selected" : ""}${unavailable ? " is-unavailable" : ""}" style="animation-delay:${Math.min(index * 25, 250)}ms">
+          <input type="checkbox" value="${project.id}" ${checked ? "checked" : ""} ${unavailable ? "disabled" : ""} />
           <span class="custom-check" aria-hidden="true">
             <svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-9" /></svg>
           </span>
@@ -116,6 +155,7 @@ function renderProjects() {
             <span class="project-name">${project.name}</span>
             <span class="project-detail">${project.detail}</span>
           </span>
+          ${unavailable ? '<span class="project-warning">Revisar</span>' : ""}
           <span class="project-type">${project.category}</span>
         </label>`;
     })
@@ -123,7 +163,7 @@ function renderProjects() {
 }
 
 function selectedProjects() {
-  return PROJECTS.filter((project) => selectedIds.has(project.id));
+  return PROJECTS.filter((project) => selectedIds.has(project.id) && projectStatuses[project.id]?.state !== "issue");
 }
 
 function buildMessage() {
@@ -140,11 +180,11 @@ function updateMessage() {
 
   elements.count.textContent = total;
   elements.clear.disabled = total === 0;
-  elements.copy.disabled = total === 0;
+  elements.copy.disabled = total === 0 || !statusReady;
   elements.preview.textContent = message || EMPTY_MESSAGE;
   elements.preview.classList.toggle("is-empty", !message);
 
-  if (message) {
+  if (message && statusReady) {
     elements.whatsapp.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
     elements.whatsapp.classList.remove("is-disabled");
     elements.whatsapp.removeAttribute("aria-disabled");
@@ -165,6 +205,7 @@ function showToast(message) {
 }
 
 async function copyMessage() {
+  if (!statusReady) return;
   const message = buildMessage();
   if (!message) return;
 
@@ -192,7 +233,7 @@ async function copyMessage() {
 
 elements.list.addEventListener("change", (event) => {
   const checkbox = event.target.closest('input[type="checkbox"]');
-  if (!checkbox) return;
+  if (!checkbox || checkbox.disabled) return;
 
   const id = Number(checkbox.value);
   checkbox.checked ? selectedIds.add(id) : selectedIds.delete(id);
@@ -221,9 +262,10 @@ elements.clear.addEventListener("click", () => {
 elements.copy.addEventListener("click", copyMessage);
 
 elements.whatsapp.addEventListener("click", (event) => {
-  if (!buildMessage()) event.preventDefault();
+  if (!statusReady || !buildMessage()) event.preventDefault();
 });
 
 renderFilters();
 renderProjects();
 updateMessage();
+loadStatuses();
