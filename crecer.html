@@ -928,7 +928,16 @@
       S.hp = trampa.querySelector('input').value;
       S.paso = 'final';
       enviar('contacto', { reintentos: 2 });
-      if (!S.enviados.registro) { S.enviados.registro = true; pixel('track', 'CompleteRegistration', datosPixel()); }
+      if (!S.enviados.registro) {
+        S.enviados.registro = true;
+        // Igual que la landing de Mentes Modernas: el Lead es el formulario completo.
+        pixel('track', 'Lead', datosPixel(), 'Lead-' + S.id);
+        pixel('track', 'CompleteRegistration', datosPixel());
+        const t = S.textos;
+        const decide = /^(Sí, es|Soy socio)/.test(t.rol || '');
+        const invierte = !!t.inversion && !/^Hasta/.test(t.inversion) && t.inversion !== ORIENTAR;
+        if (decide && invierte) pixel('trackCustom', 'LeadCalificado', datosPixel(), 'LeadCalificado-' + S.id);
+      }
       render(true);
     }
 
@@ -957,7 +966,7 @@
     const etiqueta = el('span', { text: S.fueAWhatsApp ? 'Abrir WhatsApp de nuevo' : 'Enviar por WhatsApp' });
     const href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(texto);
     const alHacerClick = () => {
-      if (!S.enviados.lead) { S.enviados.lead = true; pixel('track', 'Lead', datosPixel(), S.id); }
+      if (!S.enviados.contact) { S.enviados.contact = true; pixel('track', 'Contact', datosPixel(), 'Contact-' + S.id); }
       S.fueAWhatsApp = true;
       enviar('whatsapp', { beacon: true });
       setTimeout(() => { listo.hidden = false; etiqueta.textContent = 'Abrir WhatsApp de nuevo'; }, 400);
