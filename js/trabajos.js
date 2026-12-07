@@ -73,6 +73,17 @@ function setModalImage(project) {
 
 const PROJECTS = [
   {
+    id: 45,
+    title: 'Saúl Guitars — Catálogo de Instrumentos',
+    client: 'Saúl Guitars',
+    category: 'ecommerce',
+    description: 'Catálogo de guitarras y equipamiento musical con filtros, galerías de fotos, consultas por WhatsApp y panel de administración para gestionar productos.',
+    image: 'img/portfolio/saul-guitars.jpg',
+    url: 'https://saulguitars.com.ar',
+    technologies: ['React', 'Node.js', 'PostgreSQL'],
+    year: '2026',
+  },
+  {
     id: 44,
     title: 'Repipi — Tienda Online de Indumentaria Infantil',
     client: 'Repipi',

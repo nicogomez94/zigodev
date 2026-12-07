@@ -1,4 +1,5 @@
 const PROJECTS = [
+  { id: 45, name: "Saúl Guitars", detail: "Catálogo de guitarras con galerías, consultas y panel de gestión.", category: "E-commerce", url: "https://saulguitars.com.ar" },
   { id: 44, name: "Repipi", detail: "Tienda online de indumentaria infantil desarrollada en Tiendanube.", category: "E-commerce", url: "https://repipi.com.ar" },
   { id: 43, name: "Transesco S.A.", detail: "Sitio institucional de logística fluvial y comercio exterior.", category: "Institucional", url: "https://transesco.com" },
   { id: 42, name: "SS Pack", detail: "Sitio institucional de máquinas envasadoras Flow Pack.", category: "Institucional", url: "https://sspack.com.ar" },
