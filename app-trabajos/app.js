@@ -147,18 +147,23 @@ function renderProjects() {
       const checked = selectedIds.has(project.id);
       const unavailable = projectStatuses[project.id]?.state === "issue";
       return `
-        <label class="project-option${checked ? " is-selected" : ""}${unavailable ? " is-unavailable" : ""}" style="animation-delay:${Math.min(index * 25, 250)}ms">
-          <input type="checkbox" value="${project.id}" ${checked ? "checked" : ""} ${unavailable ? "disabled" : ""} />
-          <span class="custom-check" aria-hidden="true">
-            <svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-9" /></svg>
-          </span>
-          <span class="project-info">
-            <span class="project-name">${project.name}</span>
-            <span class="project-detail">${project.detail}</span>
-          </span>
-          ${unavailable ? '<span class="project-warning">Revisar</span>' : ""}
-          <span class="project-type">${project.category}</span>
-        </label>`;
+        <div class="project-option${checked ? " is-selected" : ""}${unavailable ? " is-unavailable" : ""}" style="animation-delay:${Math.min(index * 25, 250)}ms">
+          <label class="project-choice">
+            <input type="checkbox" value="${project.id}" ${checked ? "checked" : ""} ${unavailable ? "disabled" : ""} />
+            <span class="custom-check" aria-hidden="true">
+              <svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-9" /></svg>
+            </span>
+            <span class="project-info">
+              <span class="project-name">${project.name}</span>
+              <span class="project-detail">${project.detail}</span>
+              ${unavailable ? '<span class="project-warning">Revisar</span>' : ""}
+            </span>
+            <span class="project-type">${project.category}</span>
+          </label>
+          <a class="project-open-link" href="${project.url}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${project.name} en otra pestaña" title="Abrir sitio">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M13 5h6v6M19 5l-9 9M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" /></svg>
+          </a>
+        </div>`;
     })
     .join("");
 }
