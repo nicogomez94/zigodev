@@ -65,6 +65,32 @@ const PROJECTS = [
   { id: 18, name: "GM Comex", detail: "Sitio corporativo de comercio exterior.", category: "Institucional", url: "https://gmcomex.ar" },
 ];
 
+const RUBRO_IDS = {
+  "Inmobiliaria": [34, 33, 58, 5, 15],
+  "Seguros": [6, 7, 16],
+  "Gastronomía": [63, 35, 9],
+  "Salud y bienestar": [41, 37, 29, 19, 3],
+  "Moda": [67, 51, 44, 10],
+  "Automotor": [0, 38],
+  "Turismo": [22, 15],
+  "Educación": [64, 52, 20, 3],
+  "Industria": [68, 66, 65, 62, 61, 57, 50, 43, 42, 32, 28, 23, 21, 17, 18, 11],
+  "Servicios": [60, 31, 30, 27, 1, 33, 28, 65, 8, 47, 49, 55],
+  "Tecnología": [39, 40, 59, 53, 47, 49, 7, 8, 2, 0, 26],
+  "Arte y cultura": [48, 25, 24, 36, 54, 56, 45, 64],
+  "Deporte": [40, 2, 59, 62, 50],
+  "Mascotas": [20, 52, 61],
+};
+const FILTERS = ["Todos", "E-commerce", ...Object.keys(RUBRO_IDS), "Render"];
+
+function rubrosFor(project) {
+  const rubros = project.category === "E-commerce" ? ["E-commerce"] : [];
+  for (const [rubro, ids] of Object.entries(RUBRO_IDS)) {
+    if (ids.includes(project.id)) rubros.push(rubro);
+  }
+  return rubros;
+}
+
 const STORAGE_KEY = "zigodev-selected-projects";
 const EMPTY_MESSAGE = "Elegí uno o más trabajos y el mensaje va a aparecer acá.";
 
@@ -145,17 +171,16 @@ function normalizeText(value) {
 function visibleProjects() {
   const term = normalizeText(elements.search.value.trim());
   return PROJECTS.filter((project) => {
-    const matchesCategory = activeCategory === "Todos" || (activeCategory === "Render" ? project.hosting === "render" : project.category === activeCategory);
-    const haystack = normalizeText(`${project.name} ${project.detail}`);
+    const matchesCategory = activeCategory === "Todos" || (activeCategory === "Render" ? project.hosting === "render" : rubrosFor(project).includes(activeCategory));
+    const haystack = normalizeText(`${project.name} ${project.detail} ${rubrosFor(project).join(" ")}`);
     return matchesCategory && (!term || haystack.includes(term));
   });
 }
 
 function renderFilters() {
-  const categories = ["Todos", "Render", ...new Set(PROJECTS.map((project) => project.category))];
-  elements.filters.innerHTML = categories
+  elements.filters.innerHTML = FILTERS
     .map((category) => {
-      const count = category === "Todos" ? PROJECTS.length : PROJECTS.filter((project) => category === "Render" ? project.hosting === "render" : project.category === category).length;
+      const count = category === "Todos" ? PROJECTS.length : PROJECTS.filter((project) => category === "Render" ? project.hosting === "render" : rubrosFor(project).includes(category)).length;
       return `<button class="filter-button${category === activeCategory ? " is-active" : ""}" type="button" data-category="${category}">${category} · ${count}</button>`;
     })
     .join("");
@@ -176,12 +201,11 @@ function renderProjects() {
               <svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-9" /></svg>
             </span>
             <span class="project-info">
-              <span class="project-name">${project.name}</span>
+              <span class="project-name" title="${project.name}">${project.name}</span>
               <span class="project-detail">${project.detail}</span>
-              ${project.hosting === "render" ? '<span class="project-hosting">Render · sin dominio</span>' : ""}
+              ${project.hosting === "render" ? '<span class="project-hosting" title="Alojado en Render, sin dominio propio">Render</span>' : ""}
               ${unavailable ? '<span class="project-warning">Revisar</span>' : ""}
             </span>
-            <span class="project-type">${project.category}</span>
           </label>
           <a class="project-open-link" href="${project.url}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${project.name} en otra pestaña" title="Abrir sitio">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M13 5h6v6M19 5l-9 9M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" /></svg>

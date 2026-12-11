@@ -773,6 +773,74 @@ footer a {
   }
 }
 
+/* Compact selector: keep the catalog visible without a tall header or card. */
+.page-shell { width: min(1900px, 100%); padding-inline: 1rem; }
+main { padding-bottom: 1rem; }
+.workspace {
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 340px);
+  gap: 1rem;
+  padding: 0.8rem 0 1rem;
+}
+.toolbar { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.5rem; margin-bottom: 0.5rem; }
+.search-field { min-height: 36px; padding-inline: 0.7rem; }
+.search-field input { font-size: 0.78rem; }
+.search-field svg { width: 15px; }
+.selection-counter { align-items: center; gap: 0.3rem; white-space: nowrap; }
+.selection-counter strong { font-size: 1rem; }
+.text-button { padding-inline: 0.7rem; font-size: 0.59rem; }
+.category-filters {
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  overflow: visible;
+}
+.filter-button { min-height: 25px; padding: 0 0.55rem; font-size: 0.56rem; }
+.status-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem 0.8rem; margin-bottom: 0.4rem; }
+.render-legend { color: #8bd5ee; font-family: var(--font-mono); font-size: 0.6rem; white-space: nowrap; }
+.availability-note { min-height: 0; margin: 0; font-size: 0.6rem; }
+.project-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.project-option { min-height: 34px; gap: 0.35rem; padding: 0.23rem 0.38rem; }
+.project-choice { gap: 0.4rem; }
+.custom-check { width: 15px; }
+.custom-check svg { width: 10px; }
+.project-info { min-width: 0; display: flex; align-items: center; gap: 0.28rem; }
+.project-name { min-width: 0; flex: 1 1 auto; font-size: 0.68rem; }
+.project-hosting { flex: 0 0 auto; font-size: 0.54rem; }
+.project-warning { flex: 0 0 auto; font-size: 0.54rem; }
+.project-open-link { width: 24px; height: 24px; }
+.project-open-link svg { width: 13px; height: 13px; }
+.message-card { top: 0.8rem; padding: 0.9rem; }
+.message-preview-wrap { min-height: 220px; max-height: 58vh; padding: 0.7rem; }
+.message-preview { font-size: 0.72rem; line-height: 1.42; }
+.message-actions { grid-template-columns: 1fr 1fr; gap: 0.45rem; margin-top: 0.55rem; }
+.copy-button, .whatsapp-button { min-height: 38px; padding-inline: 0.4rem; font-size: 0.64rem; }
+.copy-button svg, .whatsapp-button svg { width: 14px; }
+.autosave-note { margin-top: 0.5rem; }
+footer { padding: 0.8rem 0 1.2rem; }
+
+@media (max-width: 1640px) { .project-list { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 1380px) { .project-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1120px) { .project-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 960px) {
+  .workspace { grid-template-columns: 1fr; gap: 0.8rem; }
+  .message-card { position: static; margin: 0; }
+  .message-preview-wrap { min-height: 120px; max-height: 220px; }
+}
+@media (max-width: 650px) {
+  .page-shell { padding-inline: 0.55rem; }
+  .workspace { padding-top: 0.5rem; }
+  .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-option { min-height: 36px; padding: 0.28rem 0.35rem; }
+  .toolbar { gap: 0.3rem; }
+  .selection-counter span { display: none; }
+  .message-actions { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 410px) {
+  .project-list { grid-template-columns: 1fr; }
+  .project-name { font-size: 0.73rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
