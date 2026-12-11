@@ -401,6 +401,23 @@ main {
   border-color: rgba(156, 255, 59, 0.55);
 }
 
+.project-option.is-render {
+  background: #18242b;
+  box-shadow: inset 3px 0 #6ac8e8;
+}
+.project-option.is-render:hover { background: #21333d; }
+.project-option.is-render.is-selected {
+  background: #253c36;
+  box-shadow: inset 3px 0 #6ac8e8;
+}
+.project-hosting {
+  display: block;
+  color: #8bd5ee;
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  letter-spacing: 0.02em;
+}
+
 .project-option.is-unavailable,
 .project-option.is-unavailable:hover {
   background: #292c29;

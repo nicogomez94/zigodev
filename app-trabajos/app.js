@@ -1,4 +1,26 @@
 const PROJECTS = [
+  { id: 68, name: "Frigofe", detail: "Catálogo y sitio institucional de materiales y equipos de refrigeración y aire acondicionado en Rosario, desde 1987.", category: "Institucional", url: "https://frigofe.onrender.com", hosting: "render" },
+  { id: 67, name: "Rua Chaky", detail: "Sitio de ponchos artesanales argentinos hechos en Belén, Catamarca, con foco en tradición textil e identidad.", category: "E-commerce", url: "https://rua-chaky.onrender.com", hosting: "render" },
+  { id: 66, name: "Astillero San Isidro", detail: "Landing de embarcaciones en Beccar: lanchas, cruceros y semirrígidos con presentación de servicios y consultas.", category: "Institucional", url: "https://astillerosanisidro.onrender.com", hosting: "render" },
+  { id: 65, name: "DECO-PRO S.A.", detail: "Sitio de ingeniería en restauración, pintura e impermeabilización para industrias, consorcios y edificios.", category: "Institucional", url: "https://deco-pro-sa.onrender.com", hosting: "render" },
+  { id: 64, name: "Ebook Pro", detail: "Landing para la venta de un eBook de metodologías de comercio electrónico, orientada a consultas y conversión.", category: "Landing", url: "https://ebook-pro-landing.onrender.com", hosting: "render" },
+  { id: 63, name: "Fábrica Pablo", detail: "Catálogo de prepizzas, pizzas y empanadas congeladas para supermercados, autoservicios y distribuidores.", category: "Institucional", url: "https://fabrica-pablo.onrender.com", hosting: "render" },
+  { id: 62, name: "Fardella S.A.", detail: "Sitio mayorista de bicicletas, cámaras, cubiertas, transmisión y accesorios para bicicleterías.", category: "E-commerce", url: "https://fardella-sa.onrender.com", hosting: "render" },
+  { id: 61, name: "Frágata Representaciones", detail: "Catálogo de insumos veterinarios y productos para el campo, con atención mayorista y asesoramiento.", category: "Institucional", url: "https://fragata-representaciones.onrender.com", hosting: "render" },
+  { id: 60, name: "KOS Control", detail: "Presentación de servicios de control, admisión, permanencia, seguridad y prevención para eventos y espacios.", category: "Institucional", url: "https://kascap.onrender.com", hosting: "render" },
+  { id: 59, name: "La Revancha", detail: "Prototipo de truco argentino online con mesas y experiencia de juego para distintos niveles.", category: "Plataforma", url: "https://la-revancha-truco.onrender.com", hosting: "render" },
+  { id: 58, name: "Mapale", detail: "Sitio de desarrolladora y constructora con más de 50 años de trayectoria en CABA, Pilar y Canning.", category: "Institucional", url: "https://mapale.onrender.com", hosting: "render" },
+  { id: 57, name: "Navychem", detail: "Soluciones para la operación marítima: químicos navales, limpieza y tratamiento de agua.", category: "Institucional", url: "https://navychem.onrender.com", hosting: "render" },
+  { id: 56, name: "Portfolio Nicolás Gómez", detail: "Portfolio profesional de desarrollo web full stack con proyectos, experiencia y vías de contacto.", category: "Landing", url: "https://portfolio-wvoh.onrender.com", hosting: "render" },
+  { id: 55, name: "PTAR Argentina", detail: "Sitio de participación ciudadana, formación y proyectos comunitarios para transformar Argentina.", category: "Institucional", url: "https://ptar-argentina.onrender.com", hosting: "render" },
+  { id: 54, name: "Pulso Radio", detail: "Experiencia visual de radio online en vivo, con programación y contenidos desde Rosario.", category: "Plataforma", url: "https://pulso-radio.onrender.com", hosting: "render" },
+  { id: 53, name: "Ricardo App", detail: "Editor de imágenes para impresión textil con filtros, quitar fondo, efectos de bordado y exportación PNG.", category: "Plataforma", url: "https://ricardo-app.onrender.com", hosting: "render" },
+  { id: 52, name: "Manto Rizado Perfecto", detail: "Landing de curso online de peluquería canina de Caro Riquelme, con contenidos teóricos y técnicos.", category: "Landing", url: "https://rizado.onrender.com", hosting: "render" },
+  { id: 51, name: "SUJUP", detail: "Sitio de ropa interior para adolescentes en bambú y elastano, con presentación de colecciones y marca.", category: "E-commerce", url: "https://sujup-underwear.onrender.com", hosting: "render" },
+  { id: 50, name: "X-TRAFIELDS", detail: "Sitio de arquitectura e infraestructura corporativa y deportiva, con foco en estadios y espacios de alto rendimiento.", category: "Institucional", url: "https://xtrafields-demo.onrender.com", hosting: "render" },
+  { id: 49, name: "Ofertas San Rafael", detail: "Guía comercial local para descubrir negocios, ofertas y servicios de San Rafael.", category: "Plataforma", url: "https://guia-comercial-local.onrender.com", hosting: "render" },
+  { id: 48, name: "Clara Ruther Art", detail: "Portfolio de obra y trayectoria artística con galerías y presentación visual.", category: "Landing", url: "https://clara-ruther-art.onrender.com", hosting: "render" },
+  { id: 47, name: "Job Application", detail: "Plataforma de empleo para candidatos, empresas y administradores: ofertas, postulaciones, filtros, perfiles y panel de gestión.", category: "Plataforma", url: "https://job-application-wp7u.onrender.com", hosting: "render" },
   { id: 45, name: "Saúl Guitars", detail: "Catálogo de guitarras con galerías, consultas y panel de gestión.", category: "E-commerce", url: "https://saulguitars.com.ar" },
   { id: 44, name: "Repipi", detail: "Tienda online de indumentaria infantil desarrollada en Tiendanube.", category: "E-commerce", url: "https://repipi.com.ar" },
   { id: 43, name: "Transesco S.A.", detail: "Sitio institucional de logística fluvial y comercio exterior.", category: "Institucional", url: "https://transesco.com" },
@@ -13,7 +35,7 @@ const PROJECTS = [
   { id: 34, name: "Armentia Propiedades", detail: "Landing inmobiliaria con buscador y panel de administración.", category: "Plataforma", url: "https://armentiapropiedades.com" },
   { id: 33, name: "VIALCO", detail: "Sitio institucional para administración profesional de consorcios.", category: "Institucional", url: "https://vialco.site/" },
   { id: 32, name: "Scorpions", detail: "Tienda online industrial desarrollada desde cero.", category: "E-commerce", url: "https://scorpions-indu.com" },
-  { id: 31, name: "MG Seguridad", detail: "Sitio institucional para servicios de seguridad y control.", category: "Institucional", url: "https://mg-seguridad.onrender.com" },
+  { id: 31, name: "MG Seguridad", detail: "Sitio institucional para servicios de seguridad y control.", category: "Institucional", url: "https://mg-seguridad.onrender.com", hosting: "render" },
   { id: 30, name: "KOS Limpieza", detail: "Sitio institucional de mantenimiento y limpieza profesional.", category: "Institucional", url: "https://koslimpieza.com.ar" },
   { id: 29, name: "NetSalud Natural", detail: "Tienda online en Shopify para productos de salud natural.", category: "E-commerce", url: "https://netsaludnatural.com.ar" },
   { id: 28, name: "EXVER Fachadas", detail: "Sitio institucional de mantenimiento y trabajos en altura.", category: "Institucional", url: "https://exverfachadas.com.ar/" },
@@ -25,7 +47,7 @@ const PROJECTS = [
   { id: 19, name: "Kadima Salud", detail: "Sitio institucional para consultoría en salud.", category: "Institucional", url: "https://kadimasalud.com.ar" },
   { id: 20, name: "Cultura Animal", detail: "Tienda de cursos de peluquería canina.", category: "E-commerce", url: "http://culturaanimal.com.ar" },
   { id: 21, name: "Metal Santiago", detail: "E-commerce de ferretería y construcción.", category: "E-commerce", url: "https://ferreteriametalsantiago.com" },
-  { id: 22, name: "Voyage Turismo", detail: "Plataforma de viajes, paquetes y experiencias.", category: "Plataforma", url: "https://voyage-turismo.onrender.com" },
+  { id: 22, name: "Voyage Turismo", detail: "Plataforma de viajes, paquetes y experiencias.", category: "Plataforma", url: "https://voyage-turismo.onrender.com", hosting: "render" },
   { id: 0, name: "AutoZona", detail: "Clasificados de autos con publicaciones y contacto directo.", category: "Plataforma", url: "https://autozonaclasificados.com" },
   { id: 1, name: "BLAK", detail: "Presupuestador, reservas y panel de gestión.", category: "Plataforma", url: "https://blak.com.ar" },
   { id: 2, name: "BDSC Hockey", detail: "Gestión de equipos, horarios y recursos deportivos.", category: "Plataforma", url: "https://coordinacionhockey.com.ar" },
@@ -94,7 +116,7 @@ async function loadStatuses() {
     const unavailableCount = PROJECTS.filter((project) => projectStatuses[project.id]?.state === "issue").length;
     elements.availability.textContent = unavailableCount
       ? `${unavailableCount} sitios requieren revisión y están deshabilitados para compartir.`
-      : "Todos los sitios disponibles. Comprobación actualizada.";
+      : "Comprobación actualizada de los trabajos con seguimiento de disponibilidad.";
   } catch {
     elements.availability.textContent = "No se pudo completar la comprobación actual. Volvé a cargar la página antes de compartir.";
   }
@@ -123,17 +145,17 @@ function normalizeText(value) {
 function visibleProjects() {
   const term = normalizeText(elements.search.value.trim());
   return PROJECTS.filter((project) => {
-    const matchesCategory = activeCategory === "Todos" || project.category === activeCategory;
+    const matchesCategory = activeCategory === "Todos" || (activeCategory === "Render" ? project.hosting === "render" : project.category === activeCategory);
     const haystack = normalizeText(`${project.name} ${project.detail}`);
     return matchesCategory && (!term || haystack.includes(term));
   });
 }
 
 function renderFilters() {
-  const categories = ["Todos", ...new Set(PROJECTS.map((project) => project.category))];
+  const categories = ["Todos", "Render", ...new Set(PROJECTS.map((project) => project.category))];
   elements.filters.innerHTML = categories
     .map((category) => {
-      const count = category === "Todos" ? PROJECTS.length : PROJECTS.filter((project) => project.category === category).length;
+      const count = category === "Todos" ? PROJECTS.length : PROJECTS.filter((project) => category === "Render" ? project.hosting === "render" : project.category === category).length;
       return `<button class="filter-button${category === activeCategory ? " is-active" : ""}" type="button" data-category="${category}">${category} · ${count}</button>`;
     })
     .join("");
@@ -147,7 +169,7 @@ function renderProjects() {
       const checked = selectedIds.has(project.id);
       const unavailable = projectStatuses[project.id]?.state === "issue";
       return `
-        <div class="project-option${checked ? " is-selected" : ""}${unavailable ? " is-unavailable" : ""}" style="animation-delay:${Math.min(index * 25, 250)}ms">
+        <div class="project-option${checked ? " is-selected" : ""}${unavailable ? " is-unavailable" : ""}${project.hosting === "render" ? " is-render" : ""}" style="animation-delay:${Math.min(index * 25, 250)}ms">
           <label class="project-choice">
             <input type="checkbox" value="${project.id}" ${checked ? "checked" : ""} ${unavailable ? "disabled" : ""} />
             <span class="custom-check" aria-hidden="true">
@@ -156,6 +178,7 @@ function renderProjects() {
             <span class="project-info">
               <span class="project-name">${project.name}</span>
               <span class="project-detail">${project.detail}</span>
+              ${project.hosting === "render" ? '<span class="project-hosting">Render · sin dominio</span>' : ""}
               ${unavailable ? '<span class="project-warning">Revisar</span>' : ""}
             </span>
             <span class="project-type">${project.category}</span>
