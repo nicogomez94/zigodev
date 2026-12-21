@@ -228,7 +228,7 @@ function renderProjects() {
               <span class="project-name" title="${project.name}">${project.name}</span>
               <span class="project-detail">${project.detail}</span>
               ${project.hosting === "render" ? '<span class="project-hosting" title="Alojado en Render, sin dominio propio">Render</span>' : ""}
-              ${unavailable ? '<span class="project-warning">Dominio caído</span>' : ""}
+              ${unavailable ? '<span class="project-warning" title="Dominio caído" aria-label="Dominio caído">D</span>' : ""}
             </span>
           </label>
           <span class="project-links">
