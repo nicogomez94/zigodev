@@ -325,6 +325,14 @@
     .tarjeta-barra span { transition: none; }
     .js .revela { opacity: 1; transform: none; transition: none; }
   }
+  /* 28/12/2026: en el celu la primera pregunta y sus botones quedan arriba, sin bajar.
+     Antes el primer botón quedaba a 703 px en una pantalla de 658 px (navegador de Instagram). */
+  @media (max-width: 979px) {
+    .hero-in { padding-top: 14px; gap: 14px; }
+    .hero-label, .hero-sub, .hero-micro, .sello, .tarjeta-cab { display: none; }
+    .hero-h1 { margin: 0; font-size: clamp(22px, 6.2vw, 30px); line-height: 1.08; }
+    .tarjeta-wrap { scroll-margin-top: calc(var(--barra) + 12px); }
+  }
 </style>
 </head>
 <body>
